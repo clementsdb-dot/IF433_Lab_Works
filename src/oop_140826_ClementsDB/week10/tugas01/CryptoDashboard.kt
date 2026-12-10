@@ -13,4 +13,14 @@ fun main() {
     response.data.forEach { coin ->
         println("Coin: ${coin.name} | Balance: ${coin.balance}")
     }
+
+    val txRepo = WalletRepository<Transaction>()
+    txRepo.add(Transaction("TX-001", 250.0))
+    txRepo.add(Transaction("TX-002", 1200.5))
+    txRepo.add(Transaction("TX-003", 75.0))
+
+    println("\n=== Riwayat Transaksi ===")
+    txRepo.getAll().forEach { tx ->
+        println("ID: ${tx.id} | Amount: ${tx.amount}")
+    }
 }
