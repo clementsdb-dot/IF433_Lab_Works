@@ -1,7 +1,5 @@
 package oop_140826_ClementsDB.week09
 
-package oop_001_johnthor.week09
-
 fun main() {
     println("=== TEST LIST ===")
 
