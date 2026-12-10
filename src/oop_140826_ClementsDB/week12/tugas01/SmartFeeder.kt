@@ -32,5 +32,7 @@ fun main() {
         println("Gagal mengeluarkan kibble (Stok): ${e.message}")
     } catch (e: Exception) {
         println("Gagal mengeluarkan kibble (Umum): ${e.message}")
+    } finally {
+    println("Siklus pengecekan dispenser pagi selesai.")
     }
 }
