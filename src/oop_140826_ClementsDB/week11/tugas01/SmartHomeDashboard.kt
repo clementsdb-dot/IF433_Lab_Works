@@ -42,4 +42,7 @@ fun main() {
             println("- ${device.diagnose()}")
         }
     }
+
+    val totalPower = homeDevices.run { sumOf { it.powerLoad } }
+    println("\nTotal beban daya seluruh perangkat: $totalPower Watt")
 }
