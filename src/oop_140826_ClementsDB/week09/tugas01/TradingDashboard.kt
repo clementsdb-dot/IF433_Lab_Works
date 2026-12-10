@@ -11,4 +11,7 @@ fun main() {
     )
 
     println("Total logs: ${tradeHistory.size}")
+
+    val closedTrades = tradeHistory.filter { it.status == "CLOSED" }
+    println("Closed trades count: ${closedTrades.size}")
 }
