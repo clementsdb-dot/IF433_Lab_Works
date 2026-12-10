@@ -14,4 +14,7 @@ fun main() {
 
     val closedTrades = tradeHistory.filter { it.status == "CLOSED" }
     println("Closed trades count: ${closedTrades.size}")
+
+    val winningTrades = closedTrades.filter { it.roe > 0 }
+    println("Winning trades count: ${winningTrades.size}")
 }
