@@ -1,0 +1,5 @@
+package oop_140826_ClementsDB.week10
+
+fun <T> printData(data: T) {
+    println("Data yang diterima: $data")
+}
