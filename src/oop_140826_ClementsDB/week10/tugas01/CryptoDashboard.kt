@@ -7,8 +7,11 @@ fun main() {
     coinRepo.add(Coin("ETH", 4.2))
     coinRepo.add(Coin("USDT", 1500.0))
 
-    println("=== Semua Koin di Wallet ===")
-    coinRepo.getAll().forEach { coin ->
-        println("${coin.name}: ${coin.balance}")
+    val response = ApiResponse("200 OK", coinRepo.getAll())
+
+    println("=== API Response ===")
+    println("Status: ${response.status}")
+    response.data.forEach { coin ->
+        println("- ${coin.name}: ${coin.balance}")
     }
 }
