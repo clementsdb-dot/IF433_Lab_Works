@@ -35,4 +35,23 @@ fun main() {
     } finally {
     println("Siklus pengecekan dispenser pagi selesai.")
     }
+
+    println("\n=== JADWAL MAKAN 2 (SORE) ===")
+    currentKibbleStock = 1000
+    val eveningResult: Result<Int> = runCatching {
+        dispenseKibble(
+            requestedGram = 30,
+            availableGram = currentKibbleStock,
+            isJammed = false
+        )
+    }
+
+    eveningResult
+        .onSuccess { remaining ->
+            currentKibbleStock = remaining
+            println("Sisa stok kibble sore: $currentKibbleStock gr")
+        }
+        .onFailure { e ->
+            println("Gagal mengeluarkan kibble sore: ${e.message}")
+        }
 }
