@@ -1,5 +1,15 @@
 package oop_140826_ClementsDB.week10.tugas01
 
-data class Coin(val name: String, val balance: Double)
+interface Named {
+    val name: String
+}
 
-data class Transaction(val id: String, val amount: Double)
+data class Coin(
+    override val name: String,
+    val balance: Double
+) : Named
+
+data class Transaction(
+    val id: String,
+    val amount: Double
+)

@@ -10,4 +10,8 @@ class WalletRepository<T> {
     fun getAll(): List<T> {
         return items.toList()
     }
+
+    fun findByName(targetName: String, ignoreCase: Boolean = true): List<T> {
+        return items.filter { it is Named && it.name.equals(targetName, ignoreCase = ignoreCase) }
+    }
 }
