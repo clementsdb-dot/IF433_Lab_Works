@@ -17,4 +17,7 @@ fun main() {
 
     val winningTrades = closedTrades.filter { it.roe > 0 }
     println("Winning trades count: ${winningTrades.size}")
+
+    val losingTrades = closedTrades.filter { it.roe <= 0 }
+    println("Losing trades count: ${losingTrades.size}")
 }
