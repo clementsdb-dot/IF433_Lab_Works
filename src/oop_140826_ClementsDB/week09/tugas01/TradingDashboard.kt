@@ -1,0 +1,14 @@
+package oop_140826_ClementsDB.week09.tugas01
+
+fun main() {
+    val tradeHistory = listOf(
+        TradeLog("BTCUSDT", "LONG", 20, 12.5, "CLOSED"),
+        TradeLog("BTCUSDT", "SHORT", 10, -6.2, "CLOSED"),
+        TradeLog("ETHUSDT", "LONG", 15, 8.4, "OPEN"),
+        TradeLog("ETHUSDT", "SHORT", 25, -9.1, "CLOSED"),
+        TradeLog("SOLUSDT", "LONG", 10, 4.8, "CLOSED"),
+        TradeLog("BTCUSDT", "LONG", 50, -3.5, "OPEN")
+    )
+
+    println("Total logs: ${tradeHistory.size}")
+}
