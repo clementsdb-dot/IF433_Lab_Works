@@ -13,4 +13,12 @@ fun main() {
         homeDevices.add(device)
         println("Perangkat ditambahkan: ${device.name}")
     }
+
+    SmartDevice("Ezviz Outdoor", "Camera").apply {
+        isOnline = true
+        powerLoad = 5
+    }.also {
+        println("(LOG) Kamera terhubung")
+        homeDevices.add(it)
+    }
 }
