@@ -6,11 +6,17 @@ fun main() {
         "42X".toInt()
     }
 
-    // Pattern: getOrElse
     val safeValue = result.getOrElse { -1 }
     println("Safe Value (getOrElse): $safeValue")
 
-// Pattern: recover (bisa mengubah tipe kegagalan jadi sukses)
     val recovered = result.recover { 0 }.getOrNull()
     println("Recovered Value: $recovered")
+
+    runCatching {
+        "100".toInt()
+    }.onSuccess { v ->
+        println("Berhasil dikonversi: $v")
+    }.onFailure { e ->
+        println("Gagal dikonversi: ${e.message}")
+    }
 }
