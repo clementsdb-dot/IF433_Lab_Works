@@ -44,14 +44,8 @@ fun main() {
             availableGram = currentKibbleStock,
             isJammed = false
         )
+    }.onSuccess { newStock ->
+        currentKibbleStock = newStock
+        println("Makan sore sukses! Sisa stok kibble: $currentKibbleStock gr")
     }
-
-    eveningResult
-        .onSuccess { remaining ->
-            currentKibbleStock = remaining
-            println("Sisa stok kibble sore: $currentKibbleStock gr")
-        }
-        .onFailure { e ->
-            println("Gagal mengeluarkan kibble sore: ${e.message}")
-        }
 }
