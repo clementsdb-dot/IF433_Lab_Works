@@ -50,3 +50,14 @@ fun loadTrades(path: String): List<TradeRecord> {
         emptyList()
     }
 }
+
+fun main() {
+    val mockTrades = listOf(
+        TradeRecord(id = 1, symbol = "BTCUSDT", type = "LONG", margin = 500.0, pnl = 85.5),
+        TradeRecord(id = 2, symbol = "ETHUSDT", type = "SHORT", margin = 250.0, pnl = -18.25),
+        TradeRecord(id = 3, symbol = "SOLUSDT", type = "LONG", margin = 150.0, pnl = 32.0)
+    )
+
+    saveTrades(mockTrades, path = "crypto_trades.csv")
+    println("Berhasil menyimpan ${mockTrades.size} data trade ke crypto_trades.csv")
+}
