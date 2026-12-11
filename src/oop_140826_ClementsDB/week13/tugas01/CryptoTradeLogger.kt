@@ -7,14 +7,27 @@ fun TradeRecord.toCsv() : String {
 }
 
 fun fromCsvTrade(line: String): TradeRecord? {
-    val parts = line.split(",")
-    if (parts.size != 5) return null
+    return try {
+        val parts = line.split(",")
+        if (parts.size != 5) {
+            throw IllegalArgumentException("Jumlah kolom tidak sesuai")
+        }
 
-    val id = parts[0].toIntOrNull() ?: return null
-    val symbol = parts[1]
-    val type = parts[2]
-    val margin = parts[3].toDoubleOrNull() ?: return null
-    val pnl = parts[4].toDoubleOrNull() ?: return null
+        val id = parts[0].trim().toInt()
+        val symbol = parts[1].trim()
+        val type = parts[2].trim()
+        val margin = parts[3].trim().toDouble()
+        val pnl = parts[4].trim().toDouble()
 
-    return TradeRecord(id, symbol, type, margin, pnl)
+        TradeRecord(
+            id = id,
+            symbol = symbol,
+            type = type,
+            margin = margin,
+            pnl = pnl
+        )
+    } catch (e: Exception) {
+        println("(Log) Data korup diabaikan: $line")
+        null
+    }
 }
