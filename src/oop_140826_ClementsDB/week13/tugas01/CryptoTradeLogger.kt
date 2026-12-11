@@ -63,9 +63,11 @@ fun main() {
     File("crypto_trades.csv").appendText("CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n")
 
     val loadedData = loadTrades("crypto_trades.csv")
-    val totalNetPnl = loadedData.sumOf { it.pnl }
+    val totalPnl = loadedData.sumOf { it.pnl }
 
-    println("\n=== LOADED TRADE DATA ===")
-    loadedData.forEach { println(it) }
-    println("Total PnL Bersih: $totalNetPnl")
+    println("\n=== RIWAYAT TRANSAKSI VALID ===")
+    loadedData.forEach { trade ->
+        println("ID: ${trade.id} | ${trade.symbol} | ${trade.type} | Margin: ${trade.margin} | PnL: ${trade.pnl}")
+    }
+    println("==== TOTAL PnL BERSIH: $totalPnl ====")
 }
