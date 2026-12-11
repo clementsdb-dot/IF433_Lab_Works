@@ -1,3 +1,7 @@
 package oop_140826_ClementsDB.week13.tugas01
 
-class TradeRecord (val id: Int, val symbol: String, val type: String, val margin: Double, val pnl: Double)
+data class TradeRecord (val id: Int, val symbol: String, val type: String, val margin: Double, val pnl: Double)
+
+fun TradeRecord.toCsv() : String {
+    return "$id,$symbol,$type,$margin,$pnl"
+}
