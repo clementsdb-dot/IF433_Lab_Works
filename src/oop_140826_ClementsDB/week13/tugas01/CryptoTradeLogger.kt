@@ -62,4 +62,10 @@ fun main() {
     println("Berhasil menyimpan ${mockTrades.size} data trade ke crypto_trades.csv")
     File("crypto_trades.csv").appendText("CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n")
 
+    val loadedData = loadTrades("crypto_trades.csv")
+    val totalNetPnl = loadedData.sumOf { it.pnl }
+
+    println("\n=== LOADED TRADE DATA ===")
+    loadedData.forEach { println(it) }
+    println("Total PnL Bersih: $totalNetPnl")
 }
