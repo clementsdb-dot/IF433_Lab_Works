@@ -1,6 +1,4 @@
 package oop_140826_ClementsDB.week14.tugas01
-import oop_140826_ClementsDB.week08.Order
-import oop_140826_ClementsDB.week14.Database
 import java.io.File
 import java.io.PrintWriter
 
@@ -20,6 +18,18 @@ class BadOrderProcessor {
 
         println("Email terkirim: Pesanan $itemName Anda telah dikonfirmasi!")
     }
+}
+
+interface PricingStrategy {
+    fun calculate(price: Double): Double
+}
+
+class RegularPricing : PricingStrategy {
+    override fun calculate(price: Double): Double = price
+}
+
+class VipPricing : PricingStrategy {
+    override fun calculate(price: Double): Double = price * 0.90
 }
 
 interface OrderRepository {
@@ -61,4 +71,5 @@ class SafeOrderProcessor(
         notifier.sendNotification("Pesanan $itemName Anda telah dikonfirmasi!")
     }
 }
+
 
